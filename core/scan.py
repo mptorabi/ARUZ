@@ -1,18 +1,14 @@
 # core/scan.py
 from core.normalize import normalize_persian_text
-from core.syllable import scan_word
+from core.syllable import analyze_line
 
 
 def scan_line(text: str):
-    # Return prosodic pattern for a full line
+    # normalize input text
     text = normalize_persian_text(text)
 
-    words = text.split()
+    # get structured syllable data
+    results = analyze_line(text)
 
-    pattern = []
-
-    for word in words:
-        weight = scan_word(word)
-        pattern.append(weight)
-
-    return "".join(pattern)
+    # join weights into a single string
+    return "".join([s.weight for s in results])

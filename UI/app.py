@@ -1,58 +1,81 @@
+import arabic_reshaper
+from bidi.algorithm import get_display
 from kivy.app import App
 from kivy.uix.boxlayout import BoxLayout
 from kivy.uix.textinput import TextInput
-from kivy.uix.button import Button
 from kivy.uix.label import Label
+from kivy.uix.button import Button
+from kivy.core.text import LabelBase
 
-from core.syllable import scan_word
+# register persian font
+try:
+    LabelBase.register(name='PersianFont', fn_regular='assets/fonts/Amiri-Regular.ttf')
+except:
+    pass
+
+
+def fix_text(text):
+    # reshape and bidi for rtl
+    if not text: return ""
+    return get_display(arabic_reshaper.reshape(text))
+
+
+class PersianInput(TextInput):
+    # custom textinput for persian
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.font_name = 'PersianFont'
+        self.base_direction = 'rtl'
+        self.alignment = 'right'
+        self.multiline = False
 
 
 class Root(BoxLayout):
+    # main layout container
     def __init__(self, **kwargs):
-        super().__init__(orientation="vertical", **kwargs)
+        super().__init__(orientation='vertical', padding=20, spacing=15, **kwargs)
 
-        self.input = TextInput(
-            hint_text="Enter Persian text",
-            size_hint_y=0.4
+        # input field
+        self.input_field = PersianInput(
+            hint_text=fix_text("متن را وارد کنید"),
+            size_hint_y=None, height=60
         )
 
-        self.button = Button(
-            text="Scan",
-            size_hint_y=0.2
+        # scan button
+        self.scan_btn = Button(
+            text=fix_text("تحلیل"),
+            size_hint_y=None, height=50,
+            font_name='PersianFont'
         )
+        self.scan_btn.bind(on_press=self.on_scan)
 
-        self.output = Label(
-            text="",
-            size_hint_y=0.4
+        # output display
+        self.output_label = Label(
+            text=fix_text("خروجی"),
+            font_name='PersianFont',
+            halign='right'
         )
+        self.output_label.bind(size=lambda s, w: setattr(s, 'text_size', (s.width, None)))
 
-        self.button.bind(on_press=self.analyze)
+        self.add_widget(self.input_field)
+        self.add_widget(self.scan_btn)
+        self.add_widget(self.output_label)
 
-        self.add_widget(self.input)
-        self.add_widget(self.button)
-        self.add_widget(self.output)
+    def on_scan(self, instance):
+        # execute analysis logic
+        from core.syllable import analyze_line
+        raw_input = self.input_field.text
+        if not raw_input.strip(): return
 
-    def analyze(self, instance):
-        text = self.input.text.strip()
-
-        if not text:
-            return
-
-        result = scan_word(text)
-        self.output.text = result
+        try:
+            results = analyze_line(raw_input)
+            out = "  ".join([f"{s.text}[{s.weight}]" for s in results])
+            self.output_label.text = fix_text(out)
+        except Exception as e:
+            self.output_label.text = str(e)
 
 
 class AruzApp(App):
+    # app entry point
     def build(self):
         return Root()
-
-class AruzApp(App):
-    def build(self):
-        return Root()
-
-class AruzApp(App):
-    def build(self):
-        return Root()
-
-if __name__ == "__main__":
-    AruzApp().run()
