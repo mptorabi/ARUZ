@@ -1,0 +1,26 @@
+Aruz Public License v1.0 (Non-Commercial & Copyleft)
+Copyright (c) 2026 Mohammad Parsa Torabi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to use,
+copy, modify, merge, publish, and distribute the Software for personal,
+educational, and research purposes only, subject to the following conditions:
+
+1. ATTRIBUTION: The above copyright notice and this permission notice shall
+   be included in all copies or substantial portions of the Software.
+
+2. NON-COMMERCIAL: The Software and any derivative works may NOT be sold,
+   resold, or used for any commercial purposes, financial gain, or as part
+   of a paid service without prior written consent from the copyright holder.
+
+3. COPYLEFT: Any modified version, adaptation, or derivative work based on
+   the Software MUST be distributed under this same license (APL v1.0),
+   with the complete corresponding source code made publicly available.
+
+4. AI LIMITATION: Use of this source code or its underlying linguistic
+   logic for training commercial Large Language Models (LLMs) or
+   proprietary AI systems is strictly prohibited.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
